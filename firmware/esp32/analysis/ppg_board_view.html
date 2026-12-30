@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhịp tim MAX30102</title>
+<style>
+  body { font: 1rem system-ui, sans-serif; color: #192820; background: #eef4ef; margin: 0; padding: 2rem 1rem; }
+  main { max-width: 35rem; margin: auto; padding: clamp(1rem, 5vw, 2rem); border-radius: 1rem; background: white; }
+  h1 { font-size: 1.5rem; }
+  strong { font-size: 4rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1rem; }
+  dt { font-weight: 600; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>Nhịp tim MAX30102</h1>
+  <p><strong id="bpm">—</strong> BPM</p>
+  <dl aria-live="polite">
+    <dt>Trạng thái</dt><dd id="state">Đang kết nối</dd>
+    <dt>Chế độ</dt><dd id="mode">—</dd>
+    <dt>Lần kiểm tra tiếp</dt><dd id="waiting">—</dd>
+    <dt>Lý do từ chối</dt><dd id="reason">—</dd>
+  </dl>
+</main>
+<script>
+  const states = { AWAIT_BASELINE: 'Đang ghi nền, nhấc ngón', NO_CONTACT: 'Chưa đặt ngón',
+    CONTACT_DETECTED: 'Đã phát hiện ngón', CONTACT_SETTLING: 'Đang ổn định tín hiệu',
+    ACQUIRING: 'Đang thu tín hiệu', EVALUATING: 'Đang kiểm tra chất lượng', BPM_AVAILABLE: 'BPM hợp lệ',
+    SIGNAL_INVALID: 'Chưa đủ chất lượng', CONTACT_LOST: 'Đã mất tiếp xúc', DISCONNECTED: 'Đã đóng kết nối' };
+  const reasons = { unstable_raw_contact_in_window: 'Mức Red hoặc IR biến động trong cửa sổ',
+    too_few_ir_peak_intervals: 'Chưa đủ khoảng nhịp', ir_peak_intervals_irregular: 'Khoảng nhịp chưa đủ đều',
+    spectral_and_interval_bpm_disagree: 'Chu kỳ theo phổ và khoảng nhịp lệch nhau',
+    optical_level_changed: 'Mức tín hiệu quang thay đổi', optical_level_low: 'Tín hiệu quang tụt về nền',
+    release_confirmed: 'Đã xác nhận nhấc ngón', stream_timeout: 'Mất luồng mẫu',
+    insufficient_ppg_samples: 'Chưa đủ mẫu PPG', estimate_expired: 'BPM đã hết hạn' };
+  const show = (id, value) => { document.getElementById(id).textContent = value; };
+  async function refresh() {
+    try {
+      const response = await fetch('live.json', { cache: 'no-store' });
+      const data = await response.json();
+      if (Date.now() - Date.parse(data.hostTime) > 2000 || data.state === 'DISCONNECTED') throw Error('offline');
+      const wait = data.contact == null ? null : Math.ceil(Math.max(0,
+        (data.latestEvaluation == null || data.latestEvaluation < data.contact
+          ? data.contact + (data.mode === 'bpm30' ? 30100 : 10100)
+                                       : data.latestEvaluation + 5000) - data.tick) / 1000);
+      show('bpm', data.bpm == null ? '—' : data.bpm.toFixed(1));
+      show('state', states[data.state] || data.state);
+      show('mode', data.mode === 'bpm30' ? 'V0-Negative 30 giây' : 'Adaptive 10–30 giây');
+      show('waiting', wait == null ? '—' : `khoảng ${wait} giây`);
+      show('reason', reasons[data.reason] || data.reason || '—');
+    } catch {
+      show('bpm', '—');
+      show('state', 'Đang chờ kết nối');
+      show('waiting', '—');
+      show('reason', '—');
+    }
+    setTimeout(refresh, 300);
+  }
+  refresh();
+</script>
+</html>

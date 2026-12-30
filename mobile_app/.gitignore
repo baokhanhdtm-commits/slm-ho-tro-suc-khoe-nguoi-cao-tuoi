@@ -1,0 +1,7 @@
+# Locally downloaded speech models and runtime credentials/audio
+models/
+third_party/wyoming-vietnamese/
+.runtime/
+__pycache__/
+*.py[cod]
+

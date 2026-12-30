@@ -1,0 +1,41 @@
+# Khóa, chứng chỉ, mã ghép nối, lịch sử sức khỏe
+.runtime/
+*.pem
+*.key
+*.crt
+*.p12
+*.secret
+.env*
+*token.txt
+allowed_clients.txt
+*.sqlite3*
+*.db
+
+# Mô hình và trọng số
+models/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.onnx
+mobile_app/third_party/
+
+# Môi trường Python
+.venv*/
+__pycache__/
+*.py[cod]
+
+# Ghi âm và bản ghi cảm biến
+*.wav
+*.m4a
+*.mp3
+*.webm
+outputs/
+
+# Bộ Test đang giữ kín
+test_a*.jsonl
+test_b*.jsonl
+cards_b.jsonl
+
+# File tạm của Word
+~$*

@@ -1,0 +1,13 @@
+# Ứng dụng web, nhận dạng tiếng nói, MQTT (Python 3.13)
+fastapi==0.141.1
+uvicorn==0.52.4
+python-multipart==0.0.32
+pydantic==2.13.5
+cryptography==50.0.1
+av==18.1.0
+numpy==2.4.4
+scipy==1.17.1
+faster-whisper==1.2.1
+sherpa-onnx==2.0.1
+pyserial==3.5
+paho-mqtt>=2,<3

@@ -1,0 +1,21 @@
+{
+  "backend": "rnnoise",
+  "distribution": "pyrnnoise",
+  "distribution_version": "0.4.5",
+  "platform": "win_amd64",
+  "wheel": ".runtime/stt_denoise/wheels/pyrnnoise-0.4.5-py3-none-win_amd64.whl",
+  "wheel_sha256": "f46015e5a58212d2883bf8e5a2cafb3c6b115176d8039f8340132cb24866b7da",
+  "library": ".runtime/stt_denoise/site-packages/pyrnnoise/rnnoise.dll",
+  "library_sha256": "06770aeb8855ef942b5dcdb436f84dfdd5867b716ba4b4c8a2c66ade03197f31",
+  "sample_rate_hz": 48000,
+  "frame_size_samples": 480,
+  "delay_compensation_samples": 960,
+  "model": "Default model embedded in the pinned native DLL; rnnoise_create(NULL)",
+  "python_wrapper_imported": false,
+  "runtime_downloads": false,
+  "sources": [
+    "https://pypi.org/project/pyrnnoise/0.4.5/",
+    "https://github.com/pengzhendong/pyrnnoise",
+    "https://github.com/xiph/rnnoise"
+  ]
+}

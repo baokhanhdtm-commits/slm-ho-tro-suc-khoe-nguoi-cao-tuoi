@@ -1,0 +1,32 @@
+{
+  "base": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "nhac": "R4_bo_vi_du",
+  "prompt": "35571418d90b1fc456deb3c82d6edb4fd519a4ad387b94d90549524750db8cb4",
+  "du_lieu": "train_400_dap_an_da_duyet.jsonl",
+  "du_lieu_sha": "2ce7a3d1644b41c6b620a3abe3aa664b473e41cd0cf1f4a2a68d24e645a976e3",
+  "so_mau": 400,
+  "epoch": 6,
+  "lr": 0.0001,
+  "lo": 8,
+  "seed": 42,
+  "clip": 1.0,
+  "max_token": 1536,
+  "lora": {
+    "r": 16,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "task_type": "CAUSAL_LM",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "tham_so_hoc": 18464768,
+  "thu": false
+}

@@ -1,0 +1,9 @@
+# Huấn luyện và chạy Qwen trên GPU NVIDIA, đặt trong môi trường riêng .venv-qlora-merge
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.11.0+cu126
+transformers==5.23.0
+peft==0.21.3
+bitsandbytes==0.50.2
+accelerate==1.16.0
+tokenizers==0.23.3
+safetensors==0.8.0

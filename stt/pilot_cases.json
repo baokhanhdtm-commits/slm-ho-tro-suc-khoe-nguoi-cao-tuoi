@@ -1,0 +1,14 @@
+[
+  {"id":"A01","script":"Tôi đang ngồi nghỉ. Hôm nay tôi thấy bình thường.","focus":"câu kể rõ, bình thường","condition":"quiet"},
+  {"id":"A02","script":"Tôi không đau ngực, không khó thở và cũng không chóng mặt.","focus":"phủ định","condition":"quiet"},
+  {"id":"A03","script":"Tôi thấy khó thở hơn thường ngày dù đang ngồi yên.","focus":"triệu chứng và diễn biến","condition":"quiet"},
+  {"id":"A04","script":"Máy hiện nhịp tim bảy mươi tám lần một phút và ô xy chín mươi bảy phần trăm.","focus":"số đo và đơn vị","condition":"quiet"},
+  {"id":"A05","script":"Số nhịp chín mươi mốt là của hôm qua. Hôm nay tôi chưa đo lại.","focus":"số cũ và hiện tại","condition":"quiet"},
+  {"id":"A06","script":"Tôi đã đo rồi nhưng quên mất hai con số.","focus":"đã đo nhưng không nhớ","condition":"quiet"},
+  {"id":"A07","script":"Máy nhảy số liên tục, tôi chưa đọc được kết quả ổn định.","focus":"lỗi đo","condition":"quiet"},
+  {"id":"A08","script":"Tôi thấy xây xẩm mặt mày, đứng dậy thì người hơi chao đảo.","focus":"từ dân dã","condition":"quiet"},
+  {"id":"A09","script":"Tôi... thấy hơi mệt... từ sáng đến giờ.","focus":"ngập ngừng","condition":"quiet"},
+  {"id":"A10","script":"Tôi không nhớ cảm giác đó bắt đầu lúc mấy giờ.","focus":"không nhớ thời điểm","condition":"quiet"},
+  {"id":"A11","script":"Mấy đêm nay tôi ngủ chập chờn, ban ngày thấy mệt.","focus":"giấc ngủ và thời gian","condition":"quiet"},
+  {"id":"A12","script":"[Giữ im lặng, không đọc dòng này trong thời gian thu.]","focus":"âm nền không có lời nói","condition":"silence"}
+]

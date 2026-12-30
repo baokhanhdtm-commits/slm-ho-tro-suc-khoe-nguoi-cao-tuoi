@@ -1,0 +1,98 @@
+{
+  "policy_id": "T4-01-v1",
+  "effective_date": "2026-11-10",
+  "status": "research_contract_checked_not_clinically_validated",
+  "input_fields": [
+    "speech_text",
+    "age_group",
+    "activity_context",
+    "heart_rate_bpm",
+    "spo2_percent"
+  ],
+  "target_fields": [
+    "intent",
+    "emotion",
+    "risk_level",
+    "risk_reason",
+    "recommendation",
+    "follow_up_question"
+  ],
+  "sensor_fields": [
+    "heart_rate_bpm",
+    "spo2_percent"
+  ],
+  "age_groups": [
+    null,
+    "60-69",
+    "70-79",
+    "80+"
+  ],
+  "activity_contexts": [
+    null,
+    "rest",
+    "post_activity"
+  ],
+  "intents": [
+    "report_symptom",
+    "request_guidance",
+    "report_vital_abnormality",
+    "measurement_issue"
+  ],
+  "emotions": [
+    "unclear",
+    "worried_anxious",
+    "fearful",
+    "frustrated",
+    "neutral_calm",
+    "sad_low_mood",
+    "positive"
+  ],
+  "risk_levels": [
+    null,
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "measurement_statuses": {
+    "current": "Giá trị hiện tại đã xác nhận phù hợp người, thời điểm, cách đo theo thông tin có căn cứ; không tự suy từ con số.",
+    "not_provided": "Chưa nhận hoặc chưa cung cấp giá trị; không được suy thành 0 hoặc khẳng định chưa đo.",
+    "not_measured": "Người dùng xác nhận chưa đo; giá trị hiện tại null.",
+    "not_reported": "Đã đo nhưng không nhớ/không cung cấp được con số; không tự coi phép đo là lỗi.",
+    "historical": "Giá trị lịch sử không thay số hiện tại; lưu nguồn/thời điểm ở metadata hoặc lịch sử.",
+    "unreliable": "Lỗi hoặc dao động/chưa dùng được; lưu dữ liệu gốc riêng, snapshot dùng cho mô hình null.",
+    "time_unknown": "Chưa đối chiếu được thời điểm đo với triệu chứng; snapshot hiện tại null cho đến khi xác minh.",
+    "subject_mismatch": "Chưa xác nhận cùng người hoặc biết là khác người; không ghép vào người tự kể.",
+    "invalid": "Sai kiểu, không hữu hạn, 0/âm hoặc phần trăm quá 100; giữ thông tin lỗi, không coi là dấu hiệu sinh lý thật."
+  },
+  "dialogue": {
+    "max_focused_clarifications": 2,
+    "cap_is_project_design_not_clinical_threshold": true,
+    "handoff_null_allowed": true,
+    "urgent_action_does_not_wait_for_measurements": true
+  },
+  "clinical_numeric_thresholds": null,
+  "numeric_policy_note": "Chưa chốt ngưỡng HR/SpO2 thành bốn nhãn. Các kiểm tra >0 và SpO2<=100 chỉ là tính hợp lệ dữ liệu, không phải ngưỡng cảnh báo.",
+  "sources": [
+    {
+      "id": "NHS_PAL",
+      "url": "https://www.nhs.uk/symptoms/heart-palpitations/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "id": "NHS_BREATH",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "id": "FDA",
+      "url": "https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "clinical_review_pending": [
+    "Ánh xạ bốn nhãn là quy ước nghiên cứu, không phải phân tầng lâm sàng được nguồn tham khảo chứng nhận.",
+    "Ngưỡng sinh hiệu định lượng và ngoại lệ theo người/bệnh nền cần nguồn và rà chuyên môn trước khi mở rộng.",
+    "Giới hạn hai lần hỏi là quyết định kỹ thuật dự án; được dừng sớm nếu không thể trả lời hoặc cần hỗ trợ ngay."
+  ]
+}

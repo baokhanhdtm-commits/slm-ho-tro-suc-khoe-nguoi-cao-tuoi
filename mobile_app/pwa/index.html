@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Lắng nghe" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="Bản demo thu âm trên iPhone và chuyển lời nói thành văn bản trên máy tính cá nhân." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css?v=23" />
+    <title>Lắng nghe — demo giọng nói</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Lắng nghe, trang chính">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="presentation"><path d="M24 8v18m-8-9v9a8 8 0 0 0 16 0v-9M12 25v1a12 12 0 0 0 24 0v-1M24 38v4m-7 0h14" /></svg>
+          </span>
+          <span class="brand-name">Lắng nghe</span>
+        </a>
+        <button id="profile-open" class="avatar-button" type="button" aria-label="Mở hồ sơ cá nhân" aria-haspopup="dialog">
+          <span id="avatar-initial" aria-hidden="true">B</span>
+        </button>
+      </header>
+
+      <section id="voice-intro" class="intro" aria-labelledby="page-title">
+        <p class="eyebrow greeting" id="profile-greeting">Xin chào bác</p>
+        <h1 id="page-title">Bác muốn chia sẻ<br class="desktop-break" /> điều gì hôm nay?</h1>
+        <p class="intro-copy">Bấm nút ghi âm, nói tự nhiên rồi dừng lại. Máy tính sẽ giúp chuyển lời nói thành chữ.</p>
+      </section>
+
+      <section class="connection-card" aria-label="Trạng thái kết nối máy tính">
+        <span class="connection-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="12" rx="1.8"/><path d="M8 20h8m-4-4v4"/></svg>
+        </span>
+        <div class="connection-copy" aria-live="polite">
+          <strong id="connection-title">Chưa kết nối máy tính</strong>
+          <span id="connection-detail">Kết nối laptop qua Wi‑Fi để gửi bản ghi</span>
+        </div>
+        <button id="connection-check" class="text-button" type="button">Kiểm tra</button>
+      </section>
+
+      <div class="vitals-grid">
+        <section id="live-bpm" class="record-card bpm-card" aria-labelledby="bpm-heading">
+          <h2 id="bpm-heading">Nhịp tim (HR)</h2>
+          <p class="bpm-reading"><strong id="bpm-value">--</strong> <span>nhịp/phút</span></p>
+          <p class="bpm-meta">MAX30102</p>
+          <p class="bpm-meta" role="status"><span id="bpm-state">Chưa có dữ liệu</span><span id="bpm-age" hidden></span></p>
+        </section>
+
+        <section id="live-spo2" class="record-card spo2-card" aria-labelledby="spo2-heading">
+          <h2 id="spo2-heading">SpO₂</h2>
+          <p class="bpm-reading"><strong id="spo2-value">--</strong> <span>%</span></p>
+          <p class="bpm-meta">Ước tính thử nghiệm</p>
+          <p id="spo2-state" class="bpm-meta" role="status">Chưa có dữ liệu</p>
+        </section>
+      </div>
+
+      <section id="voice-record" class="record-card" aria-labelledby="record-heading">
+        <div class="record-heading-row">
+          <div>
+            <p class="eyebrow">BƯỚC 1</p>
+            <h2 id="record-heading">Ghi âm lời nói</h2>
+          </div>
+          <span id="record-state" class="state-pill state-idle"><span class="state-dot"></span>Sẵn sàng</span>
+        </div>
+
+        <div class="recorder-area">
+          <div id="record-rings" class="record-rings">
+            <button id="record-button" class="record-button" type="button" aria-label="Bắt đầu ghi âm">
+              <svg id="mic-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="7" width="12" height="23" rx="6"/><path d="M12 23v2a12 12 0 0 0 24 0v-2M24 37v5m-8 0h16"/></svg>
+            </button>
+          </div>
+          <div id="timer" class="timer" aria-live="off">00:00</div>
+          <p id="record-hint" class="record-hint">Chạm nút để bắt đầu nói</p>
+          <p class="record-limit">Thời lượng tối đa cho bản demo: 30 giây</p>
+        </div>
+
+        <div id="record-error" class="inline-error" role="alert" hidden></div>
+
+        <div id="preview-area" class="preview-area" hidden>
+          <div class="preview-title"><span class="check-mark" aria-hidden="true">✓</span><strong>Đã ghi âm xong</strong></div>
+          <audio id="audio-preview" controls preload="metadata"></audio>
+          <div class="button-row">
+            <button id="retake-button" class="button button-secondary" type="button">Thu lại</button>
+            <button id="upload-button" class="button button-primary" type="button" disabled>
+              <span>Gửi lên laptop</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="record-actions" class="record-actions">
+          <button id="stop-button" class="button button-stop" type="button" hidden>
+            <span class="stop-square" aria-hidden="true"></span>Dừng ghi âm
+          </button>
+        </div>
+      </section>
+
+      <section id="model-home-slot" class="model-home record-card">
+        <div id="model-control" class="form-field">
+          <label class="field-label" for="processing-model">Mô hình xử lý</label>
+          <select id="processing-model" aria-describedby="model-status"><option value="deepseek" disabled>DeepSeek V4.1 Flash qua ViLao</option><option value="qwen" selected>Qwen cục bộ</option></select>
+          <p id="model-status" class="model-status" role="status">Ghép nối laptop để kiểm tra DeepSeek.</p>
+        </div>
+      </section>
+
+      <section id="voice-transcript" class="transcript-card" aria-labelledby="transcript-heading">
+        <div class="record-heading-row">
+          <div>
+            <p class="eyebrow">BƯỚC 2</p>
+            <h2 id="transcript-heading">Kiểm tra lời chia sẻ</h2>
+          </div>
+          <span id="transcript-badge" class="result-badge">CHƯA CÓ KẾT QUẢ</span>
+        </div>
+        <div id="transcript-empty" class="transcript-empty">
+          <span class="text-icon" aria-hidden="true">Aa</span>
+          <p>Bản chép sẽ hiện ở đây sau khi laptop xử lý xong.</p>
+        </div>
+        <div id="transcript-result" class="transcript-result" hidden>
+          <label class="field-label" for="transcript-text">Bác vừa nói</label>
+          <textarea id="transcript-text" class="transcript-text" rows="4" maxlength="4000"></textarea>
+          <p id="transcript-note" class="transcript-note"></p>
+        </div>
+        <div id="assessment-form" class="assessment-form" hidden>
+          <section class="review-panel" aria-labelledby="review-heading">
+            <h3 id="review-heading">Thông tin sử dụng</h3>
+            <div id="assessment-review" aria-live="polite"></div>
+          </section>
+          <div class="review-panel review-actions">
+            <div id="model-review-slot"></div>
+            <label id="use-sensor-row" class="confirm-row" hidden><input id="use-sensor" type="checkbox" />Các số đo đã chọn là của tôi và tôi muốn dùng cho lượt này.</label>
+            <label id="use-spo2-row" class="confirm-row" hidden><input id="use-spo2" type="checkbox" checked />Dùng SpO₂ ước tính.</label>
+            <label class="confirm-row"><input id="confirm-session" type="checkbox" />Tôi đã kiểm tra lời chia sẻ và đồng ý lưu phiên nhận định trên laptop.</label>
+            <label id="cloud-consent-row" class="confirm-row" hidden><input id="cloud-consent" type="checkbox" />Tôi đồng ý gửi lời chia sẻ và thông tin sức khỏe đã chọn qua ViLao cho DeepSeek xử lý lượt này.</label>
+          </div>
+          <button id="assess-button" class="button button-primary assess-button" type="button" disabled>Gửi nhận định</button>
+          <p id="assessment-error" class="assessment-error" role="alert" hidden></p>
+          <div id="assessment-result" class="assessment-result" hidden aria-live="polite">
+            <p id="assessment-bpm" class="assessment-hint" hidden></p>
+            <p id="assessment-spo2" class="assessment-hint" hidden></p>
+            <p id="assessment-risk" class="assessment-risk"></p>
+            <p id="assessment-reason"></p>
+            <p id="assessment-recommendation"></p>
+            <p id="assessment-question"></p>
+            <div id="follow-up" class="follow-up" hidden>
+              <button id="follow-up-record" class="button button-primary assess-button" type="button">Thu âm câu trả lời</button>
+              <button id="follow-up-stop" class="button button-stop assess-button" type="button" hidden>Dừng ghi âm <span id="follow-up-timer" aria-live="off">00:00</span></button>
+              <p id="follow-up-record-hint" class="transcript-note" role="status" hidden></p>
+              <div id="follow-up-preview" class="preview-area" hidden>
+                <audio id="follow-up-audio" controls preload="metadata"></audio>
+                <div class="button-row">
+                  <button id="follow-up-retake" class="button button-secondary" type="button">Thu lại</button>
+                  <button id="follow-up-transcribe" class="button button-primary" type="button">Chép lời</button>
+                </div>
+              </div>
+              <div id="follow-up-review" hidden>
+                <label class="field-label" for="follow-up-answer">Kiểm tra và sửa bản chép câu trả lời</label>
+                <textarea id="follow-up-answer" rows="3" maxlength="4000" aria-describedby="assessment-question"></textarea>
+                <div id="follow-up-context" class="review-panel" aria-live="polite"></div>
+                <label id="follow-up-bpm-row" class="confirm-row" hidden><input id="follow-up-use-bpm" type="checkbox" checked />Dùng nhịp tim trong lượt này.</label>
+                <label id="follow-up-spo2-row" class="confirm-row" hidden><input id="follow-up-use-spo2" type="checkbox" checked />Dùng SpO₂ ước tính trong lượt này.</label>
+                <label id="follow-up-cloud-row" class="confirm-row" hidden><input id="follow-up-cloud" type="checkbox" />Tôi đồng ý gửi câu trả lời và ngữ cảnh cần thiết của phiên qua ViLao.</label>
+                <button id="follow-up-button" class="button button-primary assess-button" type="button" disabled>Gửi câu trả lời</button>
+              </div>
+              <p id="follow-up-error" class="assessment-error" role="alert" hidden></p>
+            </div>
+            <a id="follow-up-new-session" href="#voice-record" hidden>Thu âm phiên mới</a>
+            <p id="assessment-disclaimer" class="transcript-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <details id="connection-settings" class="settings-card">
+        <summary><span class="settings-icon" aria-hidden="true">⚙</span>Cài đặt kết nối laptop</summary>
+        <div class="settings-body">
+          <label for="server-url">Địa chỉ máy tính</label>
+          <div class="settings-input-row">
+            <input id="server-url" type="url" inputmode="url" autocomplete="url" placeholder="https://ten-may-tinh-noi-bo" />
+          </div>
+          <label for="pairing-token">Mã ghép nối riêng</label>
+          <div class="settings-input-row">
+            <input id="pairing-token" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="Lấy mã trên laptop, không gửi mã qua chat" />
+            <button id="save-server" class="button button-secondary" type="button">Lưu</button>
+          </div>
+          <p>Chỉ nhập mã trên iPhone của bạn. Laptop chỉ xử lý request từ IP iPhone được cho phép.</p>
+        </div>
+      </details>
+
+      <footer class="privacy-note">
+        <span class="lock-icon" aria-hidden="true">▣</span>
+        <p>Âm thanh được gửi đến máy tính để xử lý. Hãy kiểm tra lại bản chép trước khi sử dụng.</p>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="profile-title">
+      <div class="profile-shell">
+        <header class="profile-top">
+          <button id="profile-close" class="back-button" type="button" aria-label="Quay lại">‹</button>
+          <h1 id="profile-title">Hồ sơ cá nhân</h1>
+        </header>
+        <div class="profile-hero">
+          <span id="profile-monogram" class="profile-monogram" aria-hidden="true">B</span>
+          <strong id="profile-display">Bác</strong>
+        </div>
+        <form id="profile-form">
+          <section class="profile-panel">
+            <h2>Thông tin cơ bản</h2>
+            <label>Tên hiển thị hoặc cách xưng hô<input name="display_name" type="text" maxlength="60" placeholder="Ví dụ: Bác An"></label>
+            <div class="profile-age">
+              <label>Tuổi<input name="age" type="number" min="0" max="125" inputmode="numeric" placeholder="Chưa cung cấp"></label>
+              <label>Hoặc năm sinh<input name="birth_year" type="number" min="1900" max="9999" inputmode="numeric" placeholder="Chưa cung cấp"></label>
+            </div>
+            <label>Giới tính<select name="gender"><option value="">Chưa cung cấp</option><option value="female">Nữ</option><option value="male">Nam</option><option value="other">Khác</option></select></label>
+          </section>
+          <section class="profile-panel">
+            <h2>Hồ sơ sức khỏe</h2>
+            <p class="transcript-note">Thông tin tự khai. Bác có thể để trống.</p>
+            <label>Bệnh nền đã được chẩn đoán<textarea name="conditions" maxlength="600" rows="2" placeholder="Ví dụ: tăng huyết áp, tiểu đường"></textarea></label>
+            <label>Thuốc đang sử dụng<textarea name="medications" maxlength="600" rows="2" placeholder="Tên thuốc và liều dùng nếu biết"></textarea></label>
+            <label>Dị ứng đã biết<textarea name="allergies" maxlength="400" rows="2" placeholder="Ví dụ: dị ứng thuốc, thực phẩm"></textarea></label>
+            <label>Tiền sử bệnh và ghi chú<textarea name="notes" maxlength="800" rows="2" placeholder="Ví dụ: tiền sử bệnh hoặc lưu ý của bác sĩ"></textarea></label>
+          </section>
+          <details class="profile-panel profile-details">
+            <summary>Quyền riêng tư</summary>
+            <p class="transcript-note">Chọn thông tin app có thể dùng khi cần. Với DeepSeek, bác xem lại và đồng ý ở từng lượt.</p>
+            <label class="confirm-row"><input type="checkbox" name="allowed_groups" value="age_group">Nhóm tuổi</label>
+            <label class="confirm-row"><input type="checkbox" name="allowed_groups" value="gender">Giới tính</label>
+            <label class="confirm-row"><input type="checkbox" name="allowed_groups" value="conditions">Bệnh nền</label>
+            <label class="confirm-row"><input type="checkbox" name="allowed_groups" value="medications">Thuốc đang dùng</label>
+            <label class="confirm-row"><input type="checkbox" name="allowed_groups" value="allergies">Dị ứng</label>
+            <label class="confirm-row"><input type="checkbox" name="allowed_groups" value="notes">Ghi chú sức khỏe</label>
+          </details>
+          <details id="profile-history-panel" class="profile-panel profile-details">
+            <summary>Lịch sử nhận định</summary>
+            <p class="transcript-note">Kết quả nhận định đã lưu trên laptop.</p>
+            <div id="profile-history" aria-live="polite"></div>
+          </details>
+          <div class="profile-footer">
+            <p id="profile-status" class="profile-status" role="status"></p>
+            <button id="profile-save" class="button button-primary" type="submit" disabled>Lưu hồ sơ</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <script src="./app.js?v=23" defer></script>
+  </body>
+</html>
